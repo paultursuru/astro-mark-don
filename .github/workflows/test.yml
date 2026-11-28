@@ -1,0 +1,39 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Astro ${{ matrix.astro }}
+    runs-on: ubuntu-26.04
+    strategy:
+      # A failure on one major should not cancel the other.
+      fail-fast: false
+      matrix:
+        astro: [6, 7]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The lockfile pins Astro 7: install the latest release of the major under test.
+      - run: npm install --no-save astro@${{ matrix.astro }}
+
+      - name: Unit tests
+        run: node --test test/mark-don.test.mjs
+
+      - name: Real astro build and dev server
+        run: node --test test/astro.test.mjs

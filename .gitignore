@@ -1,1 +1,3 @@
 node_modules/
+test/astro-fixture/.astro/
+test/astro-fixture/dist/

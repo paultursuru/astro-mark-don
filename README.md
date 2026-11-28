@@ -14,7 +14,9 @@ LLMs consume your pages as raw text. A clean markdown file is cheaper (fewer tok
 npm install astro-mark-don
 ```
 
-Works with Astro 4, 5 and 6.
+Works with Astro 4, 5, 6 and 7.
+
+Astro 7 changes the default of `compressHTML` to `'jsx'`, which drops the whitespace between tags written on separate lines. Elements that only CSS keeps apart (flex or grid items) then run together in the markdown, as in `Visit statisticsNo cookies`. To keep the output of Astro 6, set `compressHTML: true` in your Astro config.
 
 ## Usage
 
@@ -230,6 +232,16 @@ For other platforms, the fix is equivalent: map the `.md` extension to `text/mar
 ## How it works
 
 Uses the `astro:build:done` hook to read each generated HTML file, parse it with [domino](https://github.com/mixmark-io/domino) (the DOM implementation Turndown already uses), and convert its `<body>` (or the `selector` match) to markdown via [Turndown](https://github.com/mixmark-io/turndown). Scripts, styles, noscript tags and the `remove` matches are stripped. The result is written to a `.md` file whose URL mirrors the page (`/about` → `/about.md`, `/` → `/index.md`), with a YAML frontmatter header. When `llmsTxt` is set, `llms.txt` is written last, from the pages that were converted.
+
+## Development
+
+`npm test` runs the unit tests and a real build of `test/astro-fixture` with the Astro CLI, which checks its `.md` files, its `llms.txt` and the `.md` served by `astro dev`. CI runs them against the latest Astro 6 and 7. To try another major locally:
+
+```bash
+npm install --no-save astro@6 && npm test
+```
+
+The Astro 7 devDependency needs Node.js 22.23.4 or later.
 
 ## Upgrading from 0.1
 

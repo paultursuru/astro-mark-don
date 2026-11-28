@@ -1,6 +1,6 @@
 {
   "name": "astro-mark-don",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Astro integration that generates a .md version of every page and an optional llms.txt at build time, optimized for LLM crawlers.",
   "type": "module",
   "main": "index.mjs",
@@ -16,7 +16,7 @@
     "index.d.ts"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "astro",
@@ -38,10 +38,13 @@
     "url": "https://github.com/paultursuru/astro-mark-don/issues"
   },
   "peerDependencies": {
-    "astro": "^4.0.0 || ^5.0.0 || ^6.0.0"
+    "astro": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "dependencies": {
     "@mixmark-io/domino": "^2.2.0",
     "turndown": "^7.2.4"
+  },
+  "devDependencies": {
+    "astro": "^7.4.13"
   }
 }
